@@ -255,9 +255,9 @@
     </a>
 
     <section class="card" aria-labelledby="title">
-      <p class="eyebrow">音乐资源分享</p>
-      <h1 id="title">正在准备打开内容</h1>
-      <p id="summary" class="summary">正在读取分享链接。</p>
+      <p class="eyebrow">朋友分享给你的音乐</p>
+      <h1 id="title">正在打开这条分享</h1>
+      <p id="summary" class="summary">正在读取朋友分享的音乐。</p>
 
       <div id="resource" class="resource">
         <span class="resource-icon" aria-hidden="true">♫</span>
@@ -270,18 +270,18 @@
       <div class="actions">
         <a id="openLink" class="button primary hidden" href="#">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          打开 FuoEvolve
+          在 FuoEvolve 中打开
         </a>
         <a class="button" href="https://github.com/feeluown/FuoEvolve">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-2.85 17.54c.45.08.62-.2.62-.44v-1.54c-2.52.55-3.05-1.07-3.05-1.07-.41-1.05-1-1.33-1-1.33-.83-.56.06-.55.06-.55.92.06 1.4.94 1.4.94.82 1.4 2.14 1 2.66.77.08-.59.32-1 .58-1.23-2.01-.23-4.13-1-4.13-4.48 0-.99.35-1.79.93-2.43-.09-.23-.4-1.15.09-2.39 0 0 .76-.24 2.48.93A8.6 8.6 0 0 1 12 6.45c.77 0 1.54.1 2.26.31 1.72-1.17 2.48-.93 2.48-.93.49 1.24.18 2.16.09 2.39.58.64.93 1.44.93 2.43 0 3.49-2.13 4.24-4.15 4.47.33.28.62.82.62 1.65v2.45c0 .24.16.52.63.44A9 9 0 0 0 12 3Z"/></svg>
-          查看项目
+          了解 FuoEvolve
         </a>
       </div>
       <p id="openNote" class="open-note" aria-live="polite"></p>
 
       <section class="install" aria-labelledby="installTitle">
-        <h2 id="installTitle">还没有客户端？</h2>
-        <p id="installDescription">安装客户端后，即可从分享链接直接打开音乐资源。</p>
+        <h2 id="installTitle">想马上打开这条分享？</h2>
+        <p id="installDescription">安装客户端后，以后收到的分享链接都能一键打开。</p>
         <div class="download">
           <span id="downloadIcon" class="download-icon" aria-hidden="true">▾</span>
           <div class="download-info">
@@ -318,16 +318,29 @@
     const otherPlatform = document.getElementById("otherPlatform");
     const match = location.pathname.match(/^\/FuoEvolve\/r\/([A-Za-z0-9_]+)\/(songs|playlists|artists|albums)\/([A-Za-z0-9_-]+)\/?$/);
 
+    function sharedTitle() {
+      const data = new URLSearchParams(location.search).get("d");
+      if (!data) return "";
+      try {
+        const base64 = data.replace(/-/g, "+").replace(/_/g, "/");
+        const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+        const bytes = Uint8Array.from(atob(padded), (character) => character.charCodeAt(0));
+        return new TextDecoder().decode(bytes).trim();
+      } catch {
+        return "";
+      }
+    }
+
     if (isMobile) {
       downloadIcon.textContent = "♬";
-      downloadName.textContent = "安装 FuoEvolve";
-      downloadDetail.textContent = "Android APK，支持手机和平板";
+      downloadName.textContent = "安装 FuoEvolve，继续聆听";
+      downloadDetail.textContent = "Android 手机和平板上的 FeelUOwn 音乐体验";
       downloadLink.href = links.mobile;
       otherPlatform.innerHTML = `想在电脑上使用？<a href="${links.desktop}">下载 FeelUOwn 桌面端</a>`;
     } else {
       downloadIcon.textContent = "⌘";
-      downloadName.textContent = "安装 FeelUOwn 桌面端";
-      downloadDetail.textContent = "适用于 Windows、macOS 和 Linux";
+      downloadName.textContent = "在电脑上继续听";
+      downloadDetail.textContent = "安装 FeelUOwn，适用于 Windows、macOS 和 Linux";
       downloadLink.href = links.desktop;
       otherPlatform.innerHTML = `想在手机上使用？<a href="${links.mobile}">下载 FuoEvolve Android 版</a>`;
     }
@@ -336,18 +349,19 @@
       const [, provider, type, identifier] = match;
       const fuoUri = `fuo://${provider}/${type}/${identifier}`;
       const label = labels[type];
-      title.textContent = `打开这${type === "songs" ? "首" : "个"}${label}`;
-      summary.textContent = `这是来自 ${provider} 的${label}分享。正在尝试唤起 FuoEvolve。`;
-      resourceType.textContent = `${label} · ${provider}`;
-      resourceName.textContent = identifier;
+      const sharedName = sharedTitle();
+      title.textContent = sharedName ? `朋友分享了《${sharedName}》` : `朋友分享了${type === "songs" ? "一首" : "一个"}${label}`;
+      summary.textContent = `来自 ${provider} 的${label}。用 FuoEvolve 打开，继续聆听。`;
+      resourceType.textContent = `${provider} · ${label}`;
+      resourceName.textContent = sharedName || `来自朋友的${label}`;
       resource.classList.add("visible");
       openLink.href = fuoUri;
       openLink.classList.remove("hidden");
-      openNote.textContent = "若没有自动打开应用，请点击“打开 FuoEvolve”。";
+      openNote.textContent = "正在尝试打开应用；若没有自动跳转，请点击上方按钮。";
       window.setTimeout(() => { location.href = fuoUri; }, 350);
     } else {
-      title.textContent = "没有找到分享内容";
-      summary.textContent = "这个链接不完整，暂时无法打开对应资源；你仍可以安装客户端后浏览项目。";
+      title.textContent = "这条分享链接似乎不完整";
+      summary.textContent = "可以请朋友重新分享一次，或先安装客户端探索更多音乐。";
     }
   </script>
 </body>
