@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FeelUOwn：从桌面到移动端的开源音乐播放器。">
+  <meta name="theme-color" content="#f8faf9">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FeelUOwn — Open-source music, desktop to mobile">
+  <meta property="og:description" content="Open-source music players for desktop and mobile.">
+  <meta property="og:url" content="https://feeluown.github.io/">
+  <meta property="og:image" content="https://feeluown.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FeelUOwn — Open-source music, desktop to mobile">
+  <meta name="twitter:description" content="Open-source music players for desktop and mobile.">
+  <meta name="twitter:image" content="https://feeluown.github.io/assets/og.png">
+  <title>FeelUOwn — 开源音乐播放器</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="FeelUOwn">FeelUOwn<span aria-hidden="true">.</span></a>
+    <div class="language-switcher" role="group" aria-label="Language">
+      <button type="button" data-language="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">开源音乐播放器</p>
+        <h1 id="hero-title" data-i18n="heroTitle">让音乐，随你而行。</h1>
+        <p class="hero-description" data-i18n="heroDescription">FeelUOwn 连接桌面与移动端，带来开放、可定制的音乐体验。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects" data-i18n="heroPrimary">探索项目</a>
+          <a class="button button-secondary" href="#install" data-i18n="heroSecondary">查看安装方式</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="wave wave-one"></span>
+        <span class="wave wave-two"></span>
+        <span class="wave wave-three"></span>
+        <div class="art-card art-card-desktop">Desktop</div>
+        <div class="art-card art-card-mobile">Mobile</div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="projectsEyebrow">一个生态，两种体验</p>
+        <h2 id="projects-title" data-i18n="projectsTitle">选择你的播放器</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="platform-label"><span class="platform-dot desktop-dot" aria-hidden="true"></span><span data-i18n="desktopLabel">桌面端</span></div>
+          <h3>FeelUOwn</h3>
+          <p data-i18n="desktopDescription">稳定、易用且高度可定制的 Python 音乐播放器，支持插件、桌面歌词与丰富的播放能力。</p>
+          <ul class="feature-list">
+            <li data-i18n="desktopFeatureOne">跨平台桌面体验</li>
+            <li data-i18n="desktopFeatureTwo">可扩展的音乐服务插件</li>
+            <li data-i18n="desktopFeatureThree">自由配置与自动化控制</li>
+          </ul>
+          <div class="card-actions">
+            <a class="text-link" href="https://github.com/feeluown/FeelUOwn" target="_blank" rel="noreferrer"><span data-i18n="projectLink">项目主页</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/feeluown/FeelUOwn/releases" target="_blank" rel="noreferrer"><span data-i18n="releaseLink">查看 Releases</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card featured-card">
+          <div class="platform-label"><span class="platform-dot mobile-dot" aria-hidden="true"></span><span data-i18n="mobileLabel">移动端</span></div>
+          <h3>FuoEvolve</h3>
+          <p data-i18n="mobileDescription">基于 FeelUOwn 生态的 Kotlin Multiplatform 音乐播放器；Android 已可用，iOS 仍处于实验阶段。</p>
+          <ul class="feature-list">
+            <li data-i18n="mobileFeatureOne">跨服务搜索与播放队列</li>
+            <li data-i18n="mobileFeatureTwo">歌词、下载与本地音乐</li>
+            <li data-i18n="mobileFeatureThree">为移动场景重新设计</li>
+          </ul>
+          <div class="card-actions">
+            <a class="text-link" href="https://github.com/feeluown/FuoEvolve" target="_blank" rel="noreferrer"><span data-i18n="projectLink">项目主页</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/feeluown/FuoEvolve/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="releaseLink">查看 Releases</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="eyebrow" data-i18n="installEyebrow">从你的系统开始</p>
+          <h2 id="install-title" data-i18n="installTitle">安装桌面端 FeelUOwn</h2>
+        </div>
+        <p data-i18n="installDescription">为普通用户准备的快捷入口。优先选择适合你系统的预编译版本。</p>
+      </div>
+      <div class="install-grid">
+        <article class="install-card">
+          <p class="install-platform">Windows</p>
+          <h3 data-i18n="windowsTitle">下载预编译版本</h3>
+          <p data-i18n="windowsDescription">从 GitHub Releases 获取适用于 Windows 的最新打包版本。</p>
+          <a class="text-link" href="https://github.com/feeluown/FeelUOwn/releases" target="_blank" rel="noreferrer"><span data-i18n="goToReleases">前往 Releases</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="install-card">
+          <p class="install-platform">macOS</p>
+          <h3 data-i18n="macTitle">预编译包优先</h3>
+          <p data-i18n="macDescription">也可使用 Homebrew 安装；需要时可复制下面的命令。</p>
+          <div class="command-row"><code>brew tap feeluown/feeluown &amp;&amp; brew install feeluown --with-battery</code><button class="copy-button" type="button" data-copy="brew tap feeluown/feeluown &amp;&amp; brew install feeluown --with-battery" data-i18n-aria-label="copyCommand" aria-label="复制安装命令"><span aria-hidden="true">⧉</span></button></div>
+          <a class="text-link" href="https://github.com/feeluown/FeelUOwn/releases" target="_blank" rel="noreferrer"><span data-i18n="goToReleases">前往 Releases</span><span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="install-card">
+          <p class="install-platform">Arch Linux</p>
+          <h3 data-i18n="archTitle">使用系统包管理器</h3>
+          <p data-i18n="archDescription">通过 AUR 安装稳定版；按需再添加音乐服务扩展。</p>
+          <div class="command-row"><code>yay -S feeluown</code><button class="copy-button" type="button" data-copy="yay -S feeluown" data-i18n-aria-label="copyCommand" aria-label="复制安装命令"><span aria-hidden="true">⧉</span></button></div>
+        </article>
+        <article class="install-card">
+          <p class="install-platform" data-i18n="otherLinuxPlatform">其他 Linux</p>
+          <h3 data-i18n="linuxTitle">查看发行版指引</h3>
+          <p data-i18n="linuxDescription">Gentoo、NixOS、Debian、openSUSE 等发行版请参考官方文档。</p>
+          <a class="text-link" href="https://feeluown.readthedocs.io/" target="_blank" rel="noreferrer"><span data-i18n="openDocs">打开文档</span><span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section mobile-download" aria-labelledby="mobile-download-title">
+      <div class="download-copy">
+        <p class="eyebrow" data-i18n="mobileDownloadEyebrow">随身听见更多</p>
+        <h2 id="mobile-download-title" data-i18n="mobileDownloadTitle">下载 FuoEvolve</h2>
+        <p data-i18n="mobileDownloadDescription">Android 稳定版适合日常使用；Canary 来自最新的 master 构建，适合尝鲜与测试。</p>
+      </div>
+      <div class="download-actions">
+        <a class="button button-primary" href="https://github.com/feeluown/FuoEvolve/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="stableDownload">下载稳定版</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="https://github.com/feeluown/FuoEvolve/actions/workflows/android-debug-apk.yml?query=branch%3Amaster" target="_blank" rel="noreferrer"><span data-i18n="canaryDownload">获取 Canary</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FeelUOwn · <span data-i18n="footerText">自由聆听，自由创造。</span></p>
+    <a href="https://github.com/feeluown" target="_blank" rel="noreferrer" data-i18n="githubOrganization">GitHub 组织 ↗</a>
+  </footer>
+  <p class="copy-notice" role="status" aria-live="polite" data-copy-notice></p>
+  <script src="assets/site.js"></script>
+</body>
+</html>
